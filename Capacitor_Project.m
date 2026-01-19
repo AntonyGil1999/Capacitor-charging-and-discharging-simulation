@@ -1,4 +1,4 @@
-clc; close all; clear all; % Nettoyage complet de l'espace de travail
+clc; close all; clear all;
 
 %% 1. PARAMETER DEFINITION
 % Variables sent to Simulink Workspace
@@ -9,11 +9,11 @@ Tau = R * C;       % Theoretical Time Constant (s)
 
 % Pulse Generator Control Parameters
 % These define when the switch toggles based on samples
-Period_generator = 14; 
-Pulse_width_generator = 7; 
+Period_generator = 10; 
+Pulse_width_generator = 5; 
 
 %% 2. RUNNING THE SIMULATION
-% We programmatically run the Simulink model named 'Condensateur.slx'
+% We programmatically run the Simulink model named 'Simulink_Capacitor.slx'
 % The 'out' variable will contain all simulation results
 out = sim('Simulink_Capacitor.slx'); 
 
@@ -56,9 +56,6 @@ title('Circuit Current Evolution');
 grid on;
 
 %% 6. POST-PROCESSING & METRICS (Advanced Analysis)
-% Inspired by "Simulink Exercise Set Advanced" - Data Logging Section
-% Using MATLAB programming to calculate physical properties from data arrays
-
 % 1. Calculate Maximum Current (Programming: finding max in array)
 [max_I, index_I] = max(I_values);
 fprintf('--- Simulation Results ---\n');
@@ -66,8 +63,8 @@ fprintf('Maximum Current Peak: %.4f A\n', max_I);
 
 % 2. Calculate Energy Stored at full charge
 % Formula: E = 0.5 * C * V^2
-% We take the voltage just before the discharge starts (at t=5s approx)
-voltage_at_switch = Vc_values(find(t1 >= Pulse_width_generator, 1)); % Find first value after 5s
+% We take the voltage just before the discharge starts
+voltage_at_switch = Vc_values(find(t1 >= Pulse_width_generator, 1));
 Energy_stored = 0.5 * C * voltage_at_switch^2;
 
 fprintf('Voltage before discharge: %.2f V\n', voltage_at_switch);
